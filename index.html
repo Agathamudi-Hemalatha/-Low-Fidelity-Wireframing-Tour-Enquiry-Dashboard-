@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Enquiry Dashboard — Low-Fidelity Wireframe Suite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1440px Desktop Dashboard Container -->
+  <div class="wireframe-container" id="dashboard-container">
+
+    <!-- 1. Header (Top Navigation) -->
+    <header id="main-header">
+      <div class="header-left">
+        <div class="logo-placeholder" id="company-logo">[ LOGO PLACEHOLDER ]</div>
+        <div class="dashboard-title" id="page-title">Tour Enquiry Dashboard</div>
+      </div>
+      
+      <div class="header-center">
+        <div class="search-bar-placeholder" id="global-search-bar">
+          <input type="text" id="global-search-input" placeholder="[ SEARCH: Enquiries, Customers, Destination or Agent... ]" style="width: 100%; height: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 13px;">
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <div class="icon-placeholder" id="notif-icon" style="cursor: pointer; position: relative;" onclick="switchTab('notifications')">
+          [ NOTIF ]
+          <span id="notif-badge" style="position: absolute; top: -4px; right: -4px; background: #000; color: #fff; border: 1px solid #fff; font-size: 8px; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</span>
+        </div>
+        <div class="icon-placeholder" id="msg-icon" style="cursor: pointer;" onclick="alert('Message panel placeholder triggered')">[ MSG ]</div>
+        <div class="user-profile" id="user-profile-widget">
+          <div class="avatar-placeholder" id="user-avatar">[ AVATAR ]</div>
+          <span class="username-placeholder" id="username">Agent John Doe</span>
+        </div>
+        <div class="icon-placeholder" id="settings-icon" style="cursor: pointer;" onclick="switchTab('settings')">[ SETTINGS ]</div>
+      </div>
+    </header>
+
+    <!-- Sidebar and Main Grid Area -->
+    <div class="dashboard-body">
+
+      <!-- 2. Left Sidebar Navigation -->
+      <aside class="sidebar" id="navigation-sidebar">
+        <nav class="sidebar-menu" id="nav-menu">
+          <div class="menu-item active" data-tab="dashboard">Dashboard</div>
+          <div class="menu-item" data-tab="enquiries">Enquiries</div>
+          <div class="menu-item" data-tab="customers">Customers</div>
+          <div class="menu-item" data-tab="packages">Tour Packages</div>
+          <div class="menu-item" data-tab="bookings">Bookings</div>
+          <div class="menu-item" data-tab="payments">Payments</div>
+          <div class="menu-item" data-tab="reports">Reports</div>
+          <div class="menu-item" data-tab="calendar">Calendar</div>
+          <div class="menu-item" data-tab="agents">Agents</div>
+          <div class="menu-item" data-tab="settings">Settings</div>
+          <div class="menu-item" data-tab="help">Help</div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="menu-item" onclick="alert('Logging out placeholder... Redirecting to login wireframe.')">Logout</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="workspace" id="main-workspace">
+
+        <!-- ==========================================
+             TAB 1: DASHBOARD
+             ========================================== -->
+        <div id="tab-dashboard" class="tab-content-panel active">
+          <!-- Summary Cards -->
+          <section class="summary-cards-container">
+            <div class="summary-card" id="card-total-enquiries">
+              <div class="card-info">
+                <span class="card-title">Total Enquiries</span>
+                <span class="card-number" id="stat-total">150</span>
+              </div>
+              <div class="card-icon-box">[ ICON ]</div>
+            </div>
+            <div class="summary-card" id="card-new-enquiries">
+              <div class="card-info">
+                <span class="card-title">New Enquiries</span>
+                <span class="card-number" id="stat-new">32</span>
+              </div>
+              <div class="card-icon-box">[ ICON ]</div>
+            </div>
+            <div class="summary-card" id="card-confirmed-bookings">
+              <div class="card-info">
+                <span class="card-title">Confirmed Bookings</span>
+                <span class="card-number" id="stat-confirmed">58</span>
+              </div>
+              <div class="card-icon-box">[ ICON ]</div>
+            </div>
+            <div class="summary-card" id="card-cancelled-trips">
+              <div class="card-info">
+                <span class="card-title">Cancelled Trips</span>
+                <span class="card-number" id="stat-cancelled">12</span>
+              </div>
+              <div class="card-icon-box">[ ICON ]</div>
+            </div>
+          </section>
+
+          <!-- Main Layout Split -->
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content">
+              <!-- Filters -->
+              <section class="filter-section">
+                <div class="filter-field wide">
+                  <span class="filter-label">Search Customer</span>
+                  <input type="text" id="filter-customer" class="filter-input-element" placeholder="Enter customer name...">
+                </div>
+                <div class="filter-field">
+                  <span class="filter-label">Destination</span>
+                  <select id="filter-destination" class="filter-input-element">
+                    <option value="">[ All Destinations ]</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Kashmir">Kashmir</option>
+                    <option value="Dubai">Dubai</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Andaman">Andaman</option>
+                    <option value="Manali">Manali</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <span class="filter-label">Status</span>
+                  <select id="filter-status" class="filter-input-element">
+                    <option value="">[ All Statuses ]</option>
+                    <option value="New">New</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <span class="filter-label">Date Picker</span>
+                  <input type="date" id="filter-date" class="filter-input-element">
+                </div>
+                <div class="filter-field">
+                  <span class="filter-label">Assigned Agent</span>
+                  <select id="filter-agent" class="filter-input-element">
+                    <option value="">[ All Agents ]</option>
+                    <option value="Priya">Priya</option>
+                    <option value="Amit">Amit</option>
+                    <option value="Ravi">Ravi</option>
+                  </select>
+                </div>
+                <div class="filter-actions">
+                  <button class="filter-button" onclick="applyFilters()">Apply Filter</button>
+                  <button class="filter-button reset" onclick="resetFilters()">Reset</button>
+                </div>
+              </section>
+
+              <!-- Table -->
+              <div style="display: flex; flex-direction: column;">
+                <section class="table-container">
+                  <table class="enquiry-table">
+                    <thead>
+                      <tr>
+                        <th>Enquiry ID</th>
+                        <th>Customer Name</th>
+                        <th>Destination</th>
+                        <th>Travel Date</th>
+                        <th>Travelers</th>
+                        <th>Package</th>
+                        <th>Budget</th>
+                        <th>Assigned Agent</th>
+                        <th>Status</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="table-body">
+                      <!-- Rendered dynamically -->
+                    </tbody>
+                  </table>
+                </section>
+                
+                <!-- Pagination -->
+                <div class="pagination-container">
+                  <div class="page-size-selector">
+                    <span>Show:</span>
+                    <select id="page-size-select" class="page-size-select" onchange="changePageSize(this.value)">
+                      <option value="3">3</option>
+                      <option value="5" selected>5</option>
+                      <option value="10">10</option>
+                    </select>
+                    <span>entries</span>
+                  </div>
+                  <div class="pagination-info" id="pagination-info-text">
+                    Showing 1 to 5 of 6 entries
+                  </div>
+                  <div class="pagination-controls" id="pagination-buttons">
+                    <!-- Buttons Rendered by JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column widgets -->
+            <div class="dashboard-right-panels">
+              <section class="right-panel">
+                <div class="panel-title">Quick Actions</div>
+                <div class="quick-actions-list">
+                  <button class="quick-action-button" onclick="openNewEnquiryModal()">New Enquiry</button>
+                  <button class="quick-action-button" onclick="openAddCustomerModal()">Add Customer</button>
+                  <button class="quick-action-button" onclick="openCreatePackageModal()">Create Package</button>
+                  <button class="quick-action-button" onclick="openAssignAgentModal()">Assign Agent</button>
+                  <button class="quick-action-button" onclick="openGenerateReportModal()">Generate Report</button>
+                </div>
+              </section>
+
+              <section class="right-panel">
+                <div class="panel-title">Today's Follow-ups</div>
+                <ul class="follow-up-list">
+                  <li class="follow-up-item">
+                    <div class="follow-up-details">
+                      <span class="follow-up-name">Rahul Sharma</span>
+                      <span class="follow-up-meta">Goa — Call (2:00 PM)</span>
+                    </div>
+                    <button class="follow-up-action" onclick="completeFollowUp(this, 'Rahul Sharma')">[ CALL ]</button>
+                  </li>
+                  <li class="follow-up-item">
+                    <div class="follow-up-details">
+                      <span class="follow-up-name">Arjun Kumar</span>
+                      <span class="follow-up-meta">Dubai — Email quote</span>
+                    </div>
+                    <button class="follow-up-action" onclick="completeFollowUp(this, 'Arjun Kumar')">[ EMAIL ]</button>
+                  </li>
+                  <li class="follow-up-item">
+                    <div class="follow-up-details">
+                      <span class="follow-up-name">Sneha Patel</span>
+                      <span class="follow-up-meta">Kashmir — Verify payment</span>
+                    </div>
+                    <button class="follow-up-action" onclick="completeFollowUp(this, 'Sneha Patel')">[ CALL ]</button>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="right-panel">
+                <div class="panel-title">Recent Activity</div>
+                <ul class="activity-list" id="activity-list-container-main">
+                  <!-- Rendered dynamically -->
+                </ul>
+              </section>
+
+              <section class="right-panel">
+                <div class="panel-title">Upcoming Tours</div>
+                <ul class="upcoming-tours-list">
+                  <li class="tour-item">
+                    <span class="tour-dest">Goa Tour</span>
+                    <span class="tour-date">Tomorrow</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-dest">Kashmir Tour</span>
+                    <span class="tour-date">18 July</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-dest">Dubai Tour</span>
+                    <span class="tour-date">22 July</span>
+                  </li>
+                  <li class="tour-item">
+                    <span class="tour-dest">Kerala Tour</span>
+                    <span class="tour-date">25 July</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 2: ENQUIRIES (DEEP LOGS VIEW)
+             ========================================== -->
+        <div id="tab-enquiries" class="tab-content-panel">
+          <div class="panel-title">Enquiry Master Logs</div>
+          <div class="summary-cards-container" style="margin-bottom: var(--grid-2);">
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Pending Assign</span>
+                <span class="card-number" id="stats-enq-pending">2</span>
+              </div>
+              <div class="card-icon-box">[ ADVIS ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Average Respond Time</span>
+                <span class="card-number">14 mins</span>
+              </div>
+              <div class="card-icon-box">[ TIME ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Highest Source</span>
+                <span class="card-number">Web (68%)</span>
+              </div>
+              <div class="card-icon-box">[ REF ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Draft Enquiries</span>
+                <span class="card-number">4</span>
+              </div>
+              <div class="card-icon-box">[ DRAFT ]</div>
+            </div>
+          </div>
+          
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content" style="flex: 1.5;">
+              <div class="table-container">
+                <table class="enquiry-table">
+                  <thead>
+                    <tr>
+                      <th>Enquiry ID</th>
+                      <th>Customer Name</th>
+                      <th>Source Channel</th>
+                      <th>Est. Budget</th>
+                      <th>Status</th>
+                      <th>Agent Assigned</th>
+                      <th>Next Contact</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="enquiries-logs-tbody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="dashboard-right-panels" style="width: 300px; min-width: 300px;">
+              <section class="right-panel">
+                <div class="panel-title">Log Export Options</div>
+                <div style="display: flex; flex-direction: column; gap: var(--grid-1);">
+                  <button class="quick-action-button" onclick="alert('Exporting log records to CSV format...')">Export as CSV file</button>
+                  <button class="quick-action-button" onclick="alert('Generating PDF summary report of all records...')">Export as PDF Document</button>
+                  <button class="quick-action-button" onclick="alert('Purging logs older than 90 days archive...')">Archive Historical Logs</button>
+                </div>
+              </section>
+              <section class="right-panel">
+                <div class="panel-title">Source breakdown</div>
+                <div style="font-size: 11px; display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between;"><span>Website Form</span><strong>68% (102)</strong></div>
+                  <div style="border-bottom: 2px solid #000; width: 68%; height: 6px; background: #e0e0e0;"></div>
+                  <div style="display: flex; justify-content: space-between;"><span>Direct Phone Call</span><strong>22% (33)</strong></div>
+                  <div style="border-bottom: 2px solid #000; width: 22%; height: 6px; background: #e0e0e0;"></div>
+                  <div style="display: flex; justify-content: space-between;"><span>Referral</span><strong>10% (15)</strong></div>
+                  <div style="border-bottom: 2px solid #000; width: 10%; height: 6px; background: #e0e0e0;"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 3: CUSTOMERS
+             ========================================== -->
+        <div id="tab-customers" class="tab-content-panel">
+          <div class="panel-title">Customer Profiles Directory</div>
+          <div class="summary-cards-container" style="margin-bottom: var(--grid-2);">
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Total Customers</span>
+                <span class="card-number">1,240</span>
+              </div>
+              <div class="card-icon-box">[ USER ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Active Profiles</span>
+                <span class="card-number">840</span>
+              </div>
+              <div class="card-icon-box">[ RUN ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Repeat Customers</span>
+                <span class="card-number">15.2%</span>
+              </div>
+              <div class="card-icon-box">[ RET ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Blacklisted / Inactive</span>
+                <span class="card-number">8</span>
+              </div>
+              <div class="card-icon-box">[ BLK ]</div>
+            </div>
+          </div>
+
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content">
+              <div class="table-container">
+                <table class="enquiry-table">
+                  <thead>
+                    <tr>
+                      <th>Customer ID</th>
+                      <th>Customer Name</th>
+                      <th>Email Address</th>
+                      <th>Phone Number</th>
+                      <th>Tours Completed</th>
+                      <th>Active Enquiries</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Customer detail mock sidebar -->
+            <div class="dashboard-right-panels">
+              <section class="right-panel" id="customer-profile-card">
+                <div class="panel-title" id="cust-profile-title">Selected Profile Details</div>
+                <div style="font-size: 11px; display: flex; flex-direction: column; gap: var(--grid-1);" id="cust-profile-body">
+                  <div style="border: 1px solid #000; padding: 8px; background-color: var(--color-surface); text-align: center; font-weight: bold;">
+                    [ Click a customer VIEW PROFILE button to inspect details ]
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 4: TOUR PACKAGES
+             ========================================== -->
+        <div id="tab-packages" class="tab-content-panel">
+          <div class="panel-title">Tour Packages Catalogue</div>
+          
+          <div class="dashboard-row-layout">
+            <!-- Grid list of packages -->
+            <div class="dashboard-left-content" style="flex: 2;">
+              <div class="package-grid" id="packages-container-grid">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Create Package widget Form -->
+            <div class="dashboard-right-panels" style="width: 320px; min-width: 320px;">
+              <section class="right-panel">
+                <div class="panel-title">Create Tour Package</div>
+                <div class="modal-body" style="overflow-y: visible;">
+                  <div class="form-group">
+                    <label class="form-label">Package Code</label>
+                    <input type="text" id="add-pkg-id" class="form-control" placeholder="e.g. PKG-KRL5">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Package Name</label>
+                    <input type="text" id="add-pkg-name" class="form-control" placeholder="e.g. Kerala Backwaters Escape">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Destination</label>
+                    <input type="text" id="add-pkg-dest" class="form-control" placeholder="e.g. Kerala">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" id="add-pkg-duration" class="form-control" placeholder="e.g. 5 Days / 4 Nights">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Price (₹)</label>
+                    <input type="text" id="add-pkg-price" class="form-control" placeholder="e.g. ₹45,000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Inclusions</label>
+                    <div style="font-size: 11px; display: flex; flex-direction: column; gap: 4px;">
+                      <label><input type="checkbox" id="add-pkg-inc-hotel" checked> Hotel Accommodation</label>
+                      <label><input type="checkbox" id="add-pkg-inc-transfers" checked> Airport Transfers</label>
+                      <label><input type="checkbox" id="add-pkg-inc-sightseeing" checked> Guided Sightseeing</label>
+                    </div>
+                  </div>
+                  <button class="filter-button" style="width: 100%; margin-top: 8px;" onclick="addNewPackageFromView()">Save Package Catalogue</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 5: BOOKINGS
+             ========================================== -->
+        <div id="tab-bookings" class="tab-content-panel">
+          <div class="panel-title">Booking Ledger</div>
+          <div class="summary-cards-container" style="margin-bottom: var(--grid-2);">
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Active Bookings</span>
+                <span class="card-number" id="stats-bookings-active">45</span>
+              </div>
+              <div class="card-icon-box">[ ACT ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Pending Vouchers</span>
+                <span class="card-number">8</span>
+              </div>
+              <div class="card-icon-box">[ VOUCH ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Completed Trips</span>
+                <span class="card-number">38</span>
+              </div>
+              <div class="card-icon-box">[ TRIP ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Ledger Variance</span>
+                <span class="card-number">₹0.00</span>
+              </div>
+              <div class="card-icon-box">[ VAR ]</div>
+            </div>
+          </div>
+
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content">
+              <div class="table-container">
+                <table class="enquiry-table">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Enquiry ID</th>
+                      <th>Customer Name</th>
+                      <th>Package Title</th>
+                      <th>Group Size</th>
+                      <th>Total price</th>
+                      <th>Booking Date</th>
+                      <th>Trip Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookings-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Create Booking Sidebar -->
+            <div class="dashboard-right-panels">
+              <section class="right-panel">
+                <div class="panel-title">Quick Booking Creator</div>
+                <div class="modal-body" style="overflow-y: visible;">
+                  <div class="form-group">
+                    <label class="form-label">Reference Enquiry</label>
+                    <select id="book-enq-select" class="form-control" onchange="autoFillBookingPrice()">
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Final Agreed price (₹)</label>
+                    <input type="text" id="book-price-input" class="form-control" placeholder="e.g. ₹40,000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Voucher Issuance</label>
+                    <div style="font-size: 11px;">
+                      <label><input type="checkbox" id="book-ins-chk"> Add travel insurance voucher</label>
+                    </div>
+                  </div>
+                  <button class="filter-button" style="width: 100%; margin-top: 8px;" onclick="addNewBookingFromView()">Issue Booking Invoice</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 6: PAYMENTS
+             ========================================== -->
+        <div id="tab-payments" class="tab-content-panel">
+          <div class="panel-title">Accounts Receivable & Invoices</div>
+          <div class="summary-cards-container" style="margin-bottom: var(--grid-2);">
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Total Collected</span>
+                <span class="card-number" id="stats-pmt-collected">₹4,25,000</span>
+              </div>
+              <div class="card-icon-box">[ RECV ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Accounts Outstanding</span>
+                <span class="card-number" id="stats-pmt-due">₹1,15,000</span>
+              </div>
+              <div class="card-icon-box">[ DUE ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Processing Invoices</span>
+                <span class="card-number">3</span>
+              </div>
+              <div class="card-icon-box">[ INVC ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Failed Transfers</span>
+                <span class="card-number" id="stats-pmt-failed">1</span>
+              </div>
+              <div class="card-icon-box">[ ERR ]</div>
+            </div>
+          </div>
+
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content">
+              <div class="table-container">
+                <table class="enquiry-table">
+                  <thead>
+                    <tr>
+                      <th>Transaction ID</th>
+                      <th>Booking ID</th>
+                      <th>Billing Customer</th>
+                      <th>Amount Received</th>
+                      <th>Payment Date</th>
+                      <th>Payment Method</th>
+                      <th>Payment Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payments-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Record payment form -->
+            <div class="dashboard-right-panels">
+              <section class="right-panel">
+                <div class="panel-title">Record Invoice Receipt</div>
+                <div class="modal-body" style="overflow-y: visible;">
+                  <div class="form-group">
+                    <label class="form-label">Reference Booking ID</label>
+                    <select id="pmt-book-select" class="form-control" onchange="autoFillPaymentAmount()">
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Amount Received (₹)</label>
+                    <input type="text" id="pmt-amount-input" class="form-control" placeholder="e.g. 40000">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Payment Gateway/Method</label>
+                    <select id="pmt-method-select" class="form-control">
+                      <option value="UPI Transfer">UPI Transfer</option>
+                      <option value="Debit Card">Debit Card</option>
+                      <option value="NetBanking">NetBanking</option>
+                      <option value="Wire Transfer">Wire Transfer</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="pmt-status-select" class="form-control">
+                      <option value="Paid">Paid (Full)</option>
+                      <option value="Partial">Partial payment</option>
+                      <option value="Failed">Failed transaction</option>
+                    </select>
+                  </div>
+                  <button class="filter-button" style="width: 100%; margin-top: 8px;" onclick="recordPaymentFromView()">Commit Ledger Transaction</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 7: REPORTS
+             ========================================== -->
+        <div id="tab-reports" class="tab-content-panel">
+          <div class="panel-title">Analytics & Performance Reports</div>
+          
+          <div class="report-charts-grid" style="margin-bottom: var(--grid-2);">
+            <div class="report-chart-box">
+              <div class="panel-title" style="font-size: 11px; font-weight: bold;">Enquiry Volume (Last 5 Months)</div>
+              <div class="wireframe-chart-bar-container">
+                <div class="wireframe-chart-bar" style="height: 45%;"><span>Mar</span></div>
+                <div class="wireframe-chart-bar" style="height: 60%;"><span>Apr</span></div>
+                <div class="wireframe-chart-bar" style="height: 80%;"><span>May</span></div>
+                <div class="wireframe-chart-bar" style="height: 75%;"><span>Jun</span></div>
+                <div class="wireframe-chart-bar" style="height: 95%;"><span>Jul</span></div>
+              </div>
+              <div style="font-size: 9px; text-align: center; color: var(--color-text-muted);">[ FIGURE 1.1: Bar chart representing total volume of enquiries generated per month ]</div>
+            </div>
+
+            <div class="report-chart-box">
+              <div class="panel-title" style="font-size: 11px; font-weight: bold;">Popular Destinations (Enquiry Ratio)</div>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 24px; flex: 1;">
+                <div class="wireframe-chart-pie-container">
+                  <div class="wireframe-chart-pie-divider-1"></div>
+                  <div class="wireframe-chart-pie-divider-2"></div>
+                  <div class="wireframe-chart-pie-label" style="top: 20px; left: 15px;">Goa (35%)</div>
+                  <div class="wireframe-chart-pie-label" style="top: 60px; right: 10px;">Kashmir (25%)</div>
+                  <div class="wireframe-chart-pie-label" style="bottom: 15px; left: 25px;">Dubai (40%)</div>
+                </div>
+                <div style="font-size: 10px; display: flex; flex-direction: column; gap: 4px;">
+                  <div>[ ] Dubai - 40%</div>
+                  <div>[ ] Goa - 35%</div>
+                  <div>[ ] Kashmir - 25%</div>
+                </div>
+              </div>
+              <div style="font-size: 9px; text-align: center; color: var(--color-text-muted);">[ FIGURE 1.2: Share distribution profile of tour selections ]</div>
+            </div>
+          </div>
+
+          <div class="panel-title" style="font-size: 12px; margin-bottom: var(--grid-1);">Agent Performance Conversion Index</div>
+          <div class="table-container">
+            <table class="enquiry-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Agent Name</th>
+                  <th>Total Enquiries</th>
+                  <th>Confirmed Bookings</th>
+                  <th>Cancelled Bookings</th>
+                  <th>Conversion Rate (%)</th>
+                  <th>Net Booking Value (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Amit</td>
+                  <td>4 Enquiries</td>
+                  <td>2 Bookings</td>
+                  <td>0</td>
+                  <td>50.0%</td>
+                  <td>₹1,05,000</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ravi</td>
+                  <td>3 Enquiries</td>
+                  <td>1 Booking</td>
+                  <td>0</td>
+                  <td>33.3%</td>
+                  <td>₹1,50,000</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Priya</td>
+                  <td>4 Enquiries</td>
+                  <td>0 Bookings</td>
+                  <td>0</td>
+                  <td>0.0%</td>
+                  <td>₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 8: CALENDAR
+             ========================================== -->
+        <div id="tab-calendar" class="tab-content-panel">
+          <div class="panel-title">Calendar Schedule — July 2026</div>
+          <div class="calendar-container">
+            <div class="calendar-weekdays">
+              <div class="calendar-weekday">Sun</div>
+              <div class="calendar-weekday">Mon</div>
+              <div class="calendar-weekday">Tue</div>
+              <div class="calendar-weekday">Wed</div>
+              <div class="calendar-weekday">Thu</div>
+              <div class="calendar-weekday">Fri</div>
+              <div class="calendar-weekday">Sat</div>
+            </div>
+            
+            <div class="calendar-month-grid">
+              <!-- Empty day frames before Wed 1st July 2026 -->
+              <div class="calendar-day-box empty"></div>
+              <div class="calendar-day-box empty"></div>
+              <div class="calendar-day-box empty"></div>
+              
+              <!-- July Days -->
+              <div class="calendar-day-box"><span class="calendar-day-number">1</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">2</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">3</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">4</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">5</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">6</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">7</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">8</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">9</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">10</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">11</span></div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">12</span>
+                <div class="calendar-day-event">Aditya Manali Dep</div>
+              </div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">13</span>
+                <div class="calendar-day-event">Neha Andaman Update</div>
+              </div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">14</span>
+                <div class="calendar-day-event high-priority">Rahul Goa Departure</div>
+              </div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">15</span>
+                <div class="calendar-day-event">Today's Checkpoint</div>
+              </div>
+              <div class="calendar-day-box"><span class="calendar-day-number">16</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">17</span></div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">18</span>
+                <div class="calendar-day-event high-priority">Sneha Kashmir Dep</div>
+              </div>
+              <div class="calendar-day-box"><span class="calendar-day-number">19</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">20</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">21</span></div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">22</span>
+                <div class="calendar-day-event">Arjun Dubai Dep</div>
+              </div>
+              <div class="calendar-day-box"><span class="calendar-day-number">23</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">24</span></div>
+              <div class="calendar-day-box">
+                <span class="calendar-day-number">25</span>
+                <div class="calendar-day-event">Vikram Kerala Dep</div>
+              </div>
+              <div class="calendar-day-box"><span class="calendar-day-number">26</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">27</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">28</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">29</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">30</span></div>
+              <div class="calendar-day-box"><span class="calendar-day-number">31</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 9: AGENTS
+             ========================================== -->
+        <div id="tab-agents" class="tab-content-panel">
+          <div class="panel-title">Agents Workload & Performance Index</div>
+          <div class="summary-cards-container" style="margin-bottom: var(--grid-2);">
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Total Staff</span>
+                <span class="card-number" id="stats-agents-total">3</span>
+              </div>
+              <div class="card-icon-box">[ STAFF ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Online Agents</span>
+                <span class="card-number">3</span>
+              </div>
+              <div class="card-icon-box">[ ACTIVE ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Average Conversion</span>
+                <span class="card-number">27.7%</span>
+              </div>
+              <div class="card-icon-box">[ STAT ]</div>
+            </div>
+            <div class="summary-card">
+              <div class="card-info">
+                <span class="card-title">Unassigned Allocation</span>
+                <span class="card-number">0</span>
+              </div>
+              <div class="card-icon-box">[ ASSGN ]</div>
+            </div>
+          </div>
+
+          <div class="dashboard-row-layout">
+            <div class="dashboard-left-content">
+              <div class="table-container">
+                <table class="enquiry-table">
+                  <thead>
+                    <tr>
+                      <th>Agent ID</th>
+                      <th>Agent Name</th>
+                      <th>Username</th>
+                      <th>Active Workload (Enqs)</th>
+                      <th>Conversions / Ratio</th>
+                      <th>Assigned Role</th>
+                      <th>System Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="agents-table-body">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Add Agent Form -->
+            <div class="dashboard-right-panels">
+              <section class="right-panel">
+                <div class="panel-title">Add Agent Profile</div>
+                <div class="modal-body" style="overflow-y: visible;">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="add-agent-name" class="form-control" placeholder="e.g. Suman Rao">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">System Username</label>
+                    <input type="text" id="add-agent-user" class="form-control" placeholder="e.g. suman_rao">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Role Classification</label>
+                    <select id="add-agent-role" class="form-control">
+                      <option value="Senior Advisor">Senior Advisor</option>
+                      <option value="Support Executive">Support Executive</option>
+                      <option value="Billing Specialist">Billing Specialist</option>
+                    </select>
+                  </div>
+                  <button class="filter-button" style="width: 100%; margin-top: 8px;" onclick="addNewAgentFromView()">Invite Agent Profile</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 10: SETTINGS
+             ========================================== -->
+        <div id="tab-settings" class="tab-content-panel">
+          <div class="panel-title">System Configuration & settings</div>
+          
+          <div class="split-layout-container">
+            <!-- Sub-tabs navigation inside Settings -->
+            <div class="split-nav">
+              <div class="split-nav-item active" data-subtab="settings-profile">Profile Settings</div>
+              <div class="split-nav-item" data-subtab="settings-company">Company Profile</div>
+              <div class="split-nav-item" data-subtab="settings-integrations">API & Integrations</div>
+              <div class="split-nav-item" data-subtab="settings-security">Security & Access</div>
+            </div>
+
+            <!-- Subtab Content 1: Profile -->
+            <div class="split-content active" id="settings-profile">
+              <div class="settings-group">
+                <div class="settings-title">Personal Identity Details</div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label">Agent Full Name</label>
+                  <input type="text" class="form-control" value="Agent John Doe">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Primary Email ID</label>
+                  <input type="email" class="form-control" value="john.doe@travelagency.placeholder">
+                </div>
+              </div>
+              <div class="settings-group">
+                <div class="settings-title">Interface Preferences</div>
+                <div style="font-size: 11px; display: flex; flex-direction: column; gap: 8px;">
+                  <label><input type="checkbox" checked> Send desktop notification banners</label>
+                  <label><input type="checkbox" checked> Enable high-contrast display templates</label>
+                  <label><input type="checkbox"> Auto-assign incoming enquiries during shift</label>
+                </div>
+              </div>
+              <button class="filter-button" onclick="alert('Profile configurations updated successfully')">Save Profile Configuration</button>
+            </div>
+
+            <!-- Subtab Content 2: Company -->
+            <div class="split-content" id="settings-company">
+              <div class="settings-group">
+                <div class="settings-title">Company Registration Details</div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label">Company Legal Name</label>
+                  <input type="text" class="form-control" value="Globetrotter Tours Pvt Ltd">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Billing Address</label>
+                  <input type="text" class="form-control" value="Suite 404, Travel Plaza, New Delhi">
+                </div>
+              </div>
+              <button class="filter-button" onclick="alert('Company profile variables updated successfully')">Save Corporate Profile</button>
+            </div>
+
+            <!-- Subtab Content 3: Integrations -->
+            <div class="split-content" id="settings-integrations">
+              <div class="settings-group">
+                <div class="settings-title">Active Gateway Connections</div>
+                <div style="font-size: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #000; padding-bottom: 4px;">
+                    <span>Payment Gateway (Razorpay API)</span><span style="font-weight: bold; color: var(--color-text-muted);">[ CONNECTED ]</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #000; padding-bottom: 4px;">
+                    <span>SMS Alert Dispatcher (Twilio API)</span><span style="font-weight: bold;">[ CONNECT ]</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #000; padding-bottom: 4px;">
+                    <span>Email Dispatch Service (SendGrid API)</span><span style="font-weight: bold; color: var(--color-text-muted);">[ CONNECTED ]</span>
+                  </div>
+                </div>
+              </div>
+              <button class="filter-button" onclick="alert('Integrations refresh query triggered')">Scan Gateway Channels</button>
+            </div>
+
+            <!-- Subtab Content 4: Security -->
+            <div class="split-content" id="settings-security">
+              <div class="settings-group">
+                <div class="settings-title">Access Password Policy</div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label">Current password</label>
+                  <input type="password" class="form-control" placeholder="••••••••">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label">New password placeholder</label>
+                  <input type="password" class="form-control">
+                </div>
+              </div>
+              <button class="filter-button" onclick="alert('Account credentials saved successfully')">Save Credentials</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 11: HELP
+             ========================================== -->
+        <div id="tab-help" class="tab-content-panel">
+          <div class="panel-title">FAQ Search & Support Tickets</div>
+          
+          <div class="search-bar-placeholder" style="margin-bottom: var(--grid-2); max-width: 100%;">
+            <input type="text" placeholder="Search FAQ Directory (e.g. how to refund payment, reassign agent...)" style="width: 100%; height: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 12px;">
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-card">
+              <div class="faq-question">How do I register a confirmed deposit transaction?</div>
+              <div class="faq-answer">Navigate to the Payments ledger, select the Reference Booking ID, input the value received, choose UPI or NetBanking, and click Commit Transaction. The Booking Status is automatically updated in real-time.</div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">Where do I change assigned agents for an active query?</div>
+              <div class="faq-answer">On the Dashboard table, click the [EDIT] button next to the enquiry log record. Use the Assigned Agent dropdown, select the target advisor name, and click Save. The record will reflect changes instantly.</div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">What does the "Pending" status represent in table logs?</div>
+              <div class="faq-answer">Pending represents that travel details have been drafted, budget is approved, but invoice generation is awaiting client signature or initial booking voucher deposit payment confirmation.</div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-question">How do I generate a performance report log overview?</div>
+              <div class="faq-answer">In Quick Actions panel, select Generate Report. You can inspect weekly conversion statistics, printable layout configurations, and transaction summaries.</div>
+            </div>
+          </div>
+
+          <!-- Submit Ticket Form -->
+          <div class="split-content active" style="border: 1px solid #000; background-color: var(--color-surface-light);">
+            <div class="settings-title" style="margin-bottom: var(--grid-1);">Log Technical Support Incident Ticket</div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="form-label">Subject Title</label>
+              <input type="text" id="help-subject-input" class="form-control" placeholder="Brief summary of the issue...">
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="form-label">Detailed Description</label>
+              <textarea id="help-desc-input" class="form-control" style="height: 80px; padding: 6px; font-family: inherit; font-size: 11px;" placeholder="Explain the error or requested configuration details..."></textarea>
+            </div>
+            <button class="filter-button" onclick="submitHelpTicket()">Submit Incident Report</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 12: NOTIFICATIONS (HEADER TARGET)
+             ========================================== -->
+        <div id="tab-notifications" class="tab-content-panel">
+          <div class="panel-title">System Alert Inbox</div>
+          
+          <div class="notif-tabs">
+            <div class="notif-tab active" onclick="filterNotifs('all', this)">All Notifications</div>
+            <div class="notif-tab" onclick="filterNotifs('unread', this)">Unread</div>
+            <div class="notif-tab" onclick="filterNotifs('system', this)">System Alerts</div>
+            <div class="notif-tab" onclick="filterNotifs('enquiries', this)">Enquiry Warnings</div>
+          </div>
+
+          <div class="notif-list" id="notifications-list-container">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+    <!-- 9. Bottom Footer -->
+    <footer id="main-footer">
+      <div class="footer-left">
+        <span id="footer-company-name">[ COMPANY NAME PLACEHOLDER ]</span>
+        <span id="footer-copyright">© 2026. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#" class="footer-link" id="footer-help" onclick="switchTab('help')">Help</a>
+        <a href="#" class="footer-link" id="footer-support" onclick="alert('Technical Support details panel overlay loading...')">Contact Support</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= MODALS SECTION ================= -->
+
+  <!-- Modal 1: New / Edit Enquiry Modal -->
+  <div class="modal-overlay" id="enquiry-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="enquiry-modal-title">New Enquiry Form</span>
+        <button class="modal-close-btn" onclick="closeModal('enquiry-modal')">X</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="form-enquiry-idx">
+        <div class="form-group">
+          <label class="form-label" for="form-enquiry-id">Enquiry ID</label>
+          <input type="text" id="form-enquiry-id" class="form-control" placeholder="e.g. EQ007">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-customer-name">Customer Name</label>
+          <input type="text" id="form-customer-name" class="form-control" placeholder="e.g. Aditi Sen">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-destination">Destination</label>
+          <select id="form-destination" class="form-control">
+            <option value="Goa">Goa</option>
+            <option value="Kashmir">Kashmir</option>
+            <option value="Dubai">Dubai</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Andaman">Andaman</option>
+            <option value="Manali">Manali</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-travel-date">Travel Date</label>
+          <input type="text" id="form-travel-date" class="form-control" placeholder="e.g. 15 Aug">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-travelers">Number of Travelers</label>
+          <input type="number" id="form-travelers" class="form-control" placeholder="e.g. 2">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-package">Package Type</label>
+          <select id="form-package" class="form-control">
+            <option value="Budget">Budget</option>
+            <option value="Premium">Premium</option>
+            <option value="Family">Family</option>
+            <option value="Luxury">Luxury</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-budget">Budget</label>
+          <input type="text" id="form-budget" class="form-control" placeholder="e.g. ₹50,000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-agent">Assigned Agent</label>
+          <select id="form-agent" class="form-control">
+            <option value="Priya">Priya</option>
+            <option value="Amit">Amit</option>
+            <option value="Ravi">Ravi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-status">Status</label>
+          <select id="form-status" class="form-control">
+            <option value="New">New</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeModal('enquiry-modal')">Cancel</button>
+        <button class="modal-btn" onclick="saveEnquiry()">Save Enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Customer Modal -->
+  <div class="modal-overlay" id="customer-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Add Customer</span>
+        <button class="modal-close-btn" onclick="closeModal('customer-modal')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="cust-name-input" class="form-control" placeholder="Enter customer name...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="cust-email-input" class="form-control" placeholder="email@address.xyz">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="text" id="cust-phone-input" class="form-control" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeModal('customer-modal')">Cancel</button>
+        <button class="modal-btn" onclick="saveCustomer()">Create Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Create Package Modal -->
+  <div class="modal-overlay" id="package-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Create Tour Package</span>
+        <button class="modal-close-btn" onclick="closeModal('package-modal')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Package Name</label>
+          <input type="text" id="pkg-name-input" class="form-control" placeholder="e.g. Kerala Backwaters Escape">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Destination</label>
+          <input type="text" id="pkg-dest-input" class="form-control" placeholder="e.g. Kerala">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estimated Price (₹)</label>
+          <input type="text" id="pkg-price-input" class="form-control" placeholder="e.g. ₹60,000">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeModal('package-modal')">Cancel</button>
+        <button class="modal-btn" onclick="savePackage()">Add Package</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Assign Agent Modal -->
+  <div class="modal-overlay" id="assign-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Quick Assign Agent</span>
+        <button class="modal-close-btn" onclick="closeModal('assign-modal')">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Select Enquiry</label>
+          <select id="assign-enquiry-select" class="form-control">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Choose Agent</label>
+          <select id="assign-agent-select" class="form-control">
+            <option value="Priya">Priya</option>
+            <option value="Amit">Amit</option>
+            <option value="Ravi">Ravi</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeModal('assign-modal')">Cancel</button>
+        <button class="modal-btn" onclick="saveAssignment()">Save Assignment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Generate Report Modal -->
+  <div class="modal-overlay" id="report-modal">
+    <div class="modal-content" style="width: 600px;">
+      <div class="modal-header">
+        <span>Generated Wireframe Report</span>
+        <button class="modal-close-btn" onclick="closeModal('report-modal')">X</button>
+      </div>
+      <div class="modal-body" style="gap: 16px;">
+        <div style="border: 1px solid #000; padding: 16px; background-color: var(--color-surface);">
+          <div style="font-weight: bold; text-align: center; font-size: 14px; text-transform: uppercase; margin-bottom: 8px;">Weekly Performance Summary</div>
+          <hr style="border: 0; border-top: 1px solid #000; margin-bottom: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
+            <div>Report Date: 15 Jul 2026</div>
+            <div>Generated By: John Doe</div>
+            <div>Active Enquiries: <span id="report-active-cnt">6</span></div>
+            <div>Booking Conversion: 42.8%</div>
+          </div>
+        </div>
+        <div style="border: 1px solid #000; padding: 8px;">
+          <table class="enquiry-table" style="font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Enquiries Handled</th>
+                <th>Confirmed Bookings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Priya</td>
+                <td>4</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Amit</td>
+                <td>4</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>Ravi</td>
+                <td>3</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeModal('report-modal')">Close</button>
+        <button class="modal-btn" onclick="alert('Print functionality mockup triggered')">[Print Layout]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MASTER CONTROLLER & SHARED STATE DATABASE ================= -->
+  <script>
+    // Shared State Database Array
+    let enquiries = [
+      { id: 'EQ001', customer: 'Rahul Sharma', destination: 'Goa', date: '14 Jul', travelers: 2, package: 'Premium', budget: '₹40,000', agent: 'Priya', status: 'New', updated: '15 Jul 10:30', source: 'Website Form' },
+      { id: 'EQ002', customer: 'Sneha Patel', destination: 'Kashmir', date: '18 Jul', travelers: 4, package: 'Family', budget: '₹80,000', agent: 'Amit', status: 'Confirmed', updated: '15 Jul 09:15', source: 'Direct Call' },
+      { id: 'EQ003', customer: 'Arjun Kumar', destination: 'Dubai', date: '22 Jul', travelers: 3, package: 'Luxury', budget: '₹1,50,000', agent: 'Ravi', status: 'Pending', updated: '14 Jul 18:45', source: 'Website Form' },
+      { id: 'EQ004', customer: 'Vikram Singh', destination: 'Kerala', date: '25 Jul', travelers: 2, package: 'Premium', budget: '₹55,000', agent: 'Priya', status: 'New', updated: '14 Jul 16:20', source: 'Referral' },
+      { id: 'EQ005', customer: 'Neha Gupta', destination: 'Andaman', date: '05 Aug', travelers: 5, package: 'Family', budget: '₹1,20,000', agent: 'Amit', status: 'Pending', updated: '13 Jul 11:10', source: 'Website Form' },
+      { id: 'EQ006', customer: 'Aditya Roy', destination: 'Manali', date: '12 Aug', travelers: 2, package: 'Budget', budget: '₹25,000', agent: 'Ravi', status: 'Confirmed', updated: '12 Jul 14:05', source: 'Direct Call' }
+    ];
+
+    let customers = [
+      { id: 'CUST001', name: 'Rahul Sharma', email: 'rahul.sharma@example.xyz', phone: '+91 98765 43210', tours: 2, active: 1, status: 'Active', address: 'Block D, Sector 4, Gurgaon', history: ['PKG-GOA3 (July 2026)', 'PKG-KER5 (Aug 2025)'] },
+      { id: 'CUST002', name: 'Sneha Patel', email: 'sneha.patel@mockmail.xyz', phone: '+91 99988 77665', tours: 1, active: 1, status: 'Active', address: '12 Road, CG Road, Ahmedabad', history: ['PKG-KSM7 (July 2026)'] },
+      { id: 'CUST003', name: 'Arjun Kumar', email: 'arjun.k@webmail.xyz', phone: '+91 98989 89898', tours: 0, active: 1, status: 'New', address: 'Flats 2B, Indiranagar, Bangalore', history: ['No past bookings recorded'] },
+      { id: 'CUST004', name: 'Vikram Singh', email: 'vikram.s@email.xyz', phone: '+91 98112 23344', tours: 3, active: 1, status: 'Active', address: 'Colaba Causeway, Mumbai', history: ['PKG-GOA3 (Jun 2026)', 'PKG-DBI6 (Dec 2024)'] },
+      { id: 'CUST005', name: 'Neha Gupta', email: 'neha.gupta@placeholder.xyz', phone: '+91 98223 34455', tours: 1, active: 1, status: 'Active', address: 'Salt Lake, Sector V, Kolkata', history: ['PKG-AND5 (May 2025)'] },
+      { id: 'CUST006', name: 'Aditya Roy', email: 'aditya.roy@web.xyz', phone: '+91 90011 22334', tours: 0, active: 1, status: 'Active', address: 'Hazratganj, Lucknow', history: ['No past bookings recorded'] }
+    ];
+
+    let packages = [
+      { code: 'PKG-GOA3', name: 'Premium Goa Getaway', dest: 'Goa', duration: '5 Days / 4 Nights', price: '₹40,000', status: 'Active', inclusions: ['4-Star Hotel Room', 'Airport Transfers', 'North Goa Sightseeing Cruise'] },
+      { code: 'PKG-KSM7', name: 'Family Kashmir Valley', dest: 'Kashmir', duration: '7 Days / 6 Nights', price: '₹80,000', status: 'Active', inclusions: ['Gulmarg Houseboat Stay', 'Shikara Lake Ride', 'Private Cab Guide'] },
+      { code: 'PKG-DBI6', name: 'Luxury Dubai Shopping', dest: 'Dubai', duration: '6 Days / 5 Nights', price: '₹1,50,000', status: 'Active', inclusions: ['Burj Khalifa Ticket', 'Desert Safari Buffet', '5-Star Beach Resort'] },
+      { code: 'PKG-KER5', name: 'Kerala Backwater Serenity', dest: 'Kerala', duration: '5 Days / 4 Nights', price: '₹55,000', status: 'Active', inclusions: ['Alleppey Houseboat', 'Munnar Tea Gardens Tour', 'Breakfast Included'] },
+      { code: 'PKG-AND5', name: 'Andaman Coral Beach Cruise', dest: 'Andaman', duration: '6 Days / 5 Nights', price: '₹1,20,000', status: 'Active', inclusions: ['Havelock Island Ferry', 'Scuba Diving Trial', 'Beachfront Cottages'] }
+    ];
+
+    let bookings = [
+      { id: 'BK001', enqId: 'EQ002', customer: 'Sneha Patel', package: 'Family Kashmir Valley', size: 4, cost: '₹80,000', date: '15 Jul', status: 'Confirmed' },
+      { id: 'BK002', enqId: 'EQ006', customer: 'Aditya Roy', package: 'Budget Manali Trek', size: 2, cost: '₹25,000', date: '12 Jul', status: 'Confirmed' }
+    ];
+
+    let payments = [
+      { id: 'TXN80291', bookId: 'BK001', customer: 'Sneha Patel', amount: '₹80,000', date: '15 Jul', method: 'NetBanking', status: 'Paid' },
+      { id: 'TXN80292', bookId: 'BK002', customer: 'Aditya Roy', amount: '₹15,000', date: '12 Jul', method: 'UPI Transfer', status: 'Partial' }
+    ];
+
+    let agents = [
+      { id: 'AGT001', name: 'Priya', user: 'priya_advisor', workload: 2, conv: '22%', role: 'Senior Advisor', status: 'Active' },
+      { id: 'AGT002', name: 'Amit', user: 'amit_manager', workload: 2, conv: '50%', role: 'Senior Advisor', status: 'Active' },
+      { id: 'AGT003', name: 'Ravi', user: 'ravi_support', workload: 2, conv: '33%', role: 'Support Executive', status: 'Active' }
+    ];
+
+    let notifications = [
+      { id: 1, text: "New Enquiry EQ006 received from Aditya Roy", time: "2 hours ago", status: "unread", category: "enquiries" },
+      { id: 2, text: "Payment alert: Partial payment TXN80292 verified for BK002", time: "4 hours ago", status: "unread", category: "system" },
+      { id: 3, text: "Reminder: Call back Rahul Sharma (Goa Tour follow-up)", time: "5 hours ago", status: "unread", category: "reminders" },
+      { id: 4, text: "Weekly dashboard activity report successfully compiled", time: "1 day ago", status: "read", category: "system" }
+    ];
+
+    let activities = [
+      "Rahul enquiry assigned to Priya",
+      "Booking confirmed for Sneha",
+      "New enquiry received from Arjun",
+      "Payment received",
+      "Package updated",
+      "Follow-up reminder scheduled"
+    ];
+
+    // Pagination Dashboard Variable State
+    let currentPage = 1;
+    let pageSize = 5;
+    let filteredEnquiries = [...enquiries];
+
+    // ==========================================
+    // INITIALIZATION & TAB CONTROLLERS
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Setup master routing
+      setupTabs();
+      setupGlobalSearch();
+      setupSettingsSubtabs();
+      
+      // Initial render pass
+      refreshAllViews();
+    });
+
+    function refreshAllViews() {
+      renderEnquiries(enquiries);
+      updateSummaryStats();
+      renderEnquiriesLogs();
+      renderCustomers();
+      renderPackages();
+      renderBookings();
+      renderPayments();
+      renderAgents();
+      renderNotifications('all');
+      populateSelectDropdowns();
+      updateRecentActivitiesList();
+    }
+
+    function updateRecentActivitiesList() {
+      const container = document.getElementById("activity-list-container-main");
+      if (container) {
+        container.innerHTML = "";
+        activities.slice(0, 6).forEach(act => {
+          const li = document.createElement("li");
+          li.className = "activity-item";
+          li.innerText = act;
+          container.appendChild(li);
+        });
+      }
+    }
+
+    function addActivity(text) {
+      activities.unshift(text);
+      updateRecentActivitiesList();
+    }
+
+    function setupTabs() {
+      const menuItems = document.querySelectorAll("#nav-menu .menu-item");
+      menuItems.forEach(item => {
+        item.addEventListener("click", () => {
+          menuItems.forEach(i => i.classList.remove("active"));
+          item.classList.add("active");
+
+          const tabName = item.getAttribute("data-tab");
+          switchTab(tabName);
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll(".tab-content-panel");
+      panels.forEach(p => p.classList.remove("active"));
+
+      const pageTitle = document.getElementById("page-title");
+      pageTitle.innerText = tabName === 'dashboard' ? "Tour Enquiry Dashboard" : `Tour Enquiry Dashboard — ${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`;
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+      }
+      
+      // Update matching sidebar menu selection
+      const sidebarItems = document.querySelectorAll("#nav-menu .menu-item");
+      sidebarItems.forEach(item => {
+        if(item.getAttribute("data-tab") === tabName) {
+          item.classList.add("active");
+        } else {
+          item.classList.remove("active");
+        }
+      });
+    }
+
+    function setupSettingsSubtabs() {
+      const subItems = document.querySelectorAll(".split-nav .split-nav-item");
+      subItems.forEach(item => {
+        item.addEventListener("click", () => {
+          subItems.forEach(i => i.classList.remove("active"));
+          item.classList.add("active");
+
+          const subtabId = item.getAttribute("data-subtab");
+          const contents = document.querySelectorAll(".split-content");
+          contents.forEach(c => c.classList.remove("active"));
+          
+          document.getElementById(subtabId).classList.add("active");
+        });
+      });
+    }
+
+    // Populate Dynamic dropdown configurations
+    function populateSelectDropdowns() {
+      // 1. Reference Enquiry list in Bookings
+      const bookEnqSelect = document.getElementById("book-enq-select");
+      if(bookEnqSelect) {
+        bookEnqSelect.innerHTML = `<option value="">[ Select Target Enquiry ]</option>`;
+        enquiries.forEach(e => {
+          bookEnqSelect.innerHTML += `<option value="${e.id}">${e.id} - ${e.customer} (${e.destination})</option>`;
+        });
+      }
+
+      // 2. Reference Booking list in Payments
+      const pmtBookSelect = document.getElementById("pmt-book-select");
+      if(pmtBookSelect) {
+        pmtBookSelect.innerHTML = `<option value="">[ Select Target Booking ]</option>`;
+        bookings.forEach(b => {
+          pmtBookSelect.innerHTML += `<option value="${b.id}">${b.id} - ${b.customer} (${b.package})</option>`;
+        });
+      }
+    }
+
+    // ==========================================
+    // TAB VIEW 1: DASHBOARD RENDER & ACTIONS
+    // ==========================================
+    function renderEnquiries(dataList) {
+      filteredEnquiries = dataList;
+      const totalItems = filteredEnquiries.length;
+      const totalPages = Math.ceil(totalItems / pageSize) || 1;
+      
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = Math.min(startIndex + pageSize, totalItems);
+      
+      const paginatedList = filteredEnquiries.slice(startIndex, endIndex);
+      const tbody = document.getElementById("table-body");
+      tbody.innerHTML = "";
+      
+      if(paginatedList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align: center; padding: 32px; font-style: italic;">No enquiries match the current filters.</td></tr>`;
+        updatePaginationControls(0, 0, 0, 1);
+        return;
+      }
+
+      paginatedList.forEach((enq) => {
+        const tr = document.createElement("tr");
+        const mainIndex = enquiries.findIndex(e => e.id === enq.id);
+
+        tr.innerHTML = `
+          <td>${enq.id}</td>
+          <td><strong>${enq.customer}</strong></td>
+          <td>${enq.destination}</td>
+          <td>${enq.date}</td>
+          <td>${enq.travelers}</td>
+          <td>${enq.package}</td>
+          <td>${enq.budget}</td>
+          <td>${enq.agent}</td>
+          <td><span class="status-badge ${enq.status.toLowerCase()}">${enq.status}</span></td>
+          <td>${enq.updated}</td>
+          <td class="action-btn-group">
+            <button class="table-action-btn" onclick="viewEnquiry(${mainIndex})">[VIEW]</button>
+            <button class="table-action-btn" onclick="editEnquiry(${mainIndex})">[EDIT]</button>
+            <button class="table-action-btn delete-btn" onclick="deleteEnquiry(${mainIndex})">[DELETE]</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updatePaginationControls(startIndex + 1, endIndex, totalItems, totalPages);
+    }
+
+    function updatePaginationControls(start, end, total, totalPages) {
+      const infoText = document.getElementById("pagination-info-text");
+      infoText.innerText = total === 0 ? "Showing 0 to 0 of 0 entries" : `Showing ${start} to ${end} of ${total} entries`;
+
+      const buttonsContainer = document.getElementById("pagination-buttons");
+      buttonsContainer.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.className = `pagination-btn ${currentPage === 1 ? 'disabled' : ''}`;
+      prevBtn.innerText = "Previous";
+      if (currentPage > 1) {
+        prevBtn.onclick = () => { currentPage--; renderEnquiries(filteredEnquiries); };
+      }
+      buttonsContainer.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement("button");
+        pageBtn.className = `pagination-btn ${currentPage === i ? 'active' : ''}`;
+        pageBtn.innerText = i;
+        pageBtn.onclick = () => { currentPage = i; renderEnquiries(filteredEnquiries); };
+        buttonsContainer.appendChild(pageBtn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.className = `pagination-btn ${currentPage === totalPages ? 'disabled' : ''}`;
+      nextBtn.innerText = "Next";
+      if (currentPage < totalPages) {
+        nextBtn.onclick = () => { currentPage++; renderEnquiries(filteredEnquiries); };
+      }
+      buttonsContainer.appendChild(nextBtn);
+    }
+
+    function changePageSize(size) {
+      pageSize = parseInt(size);
+      currentPage = 1;
+      renderEnquiries(filteredEnquiries);
+    }
+
+    function updateSummaryStats() {
+      const total = enquiries.length;
+      const news = enquiries.filter(e => e.status === 'New').length;
+      const confirmed = enquiries.filter(e => e.status === 'Confirmed').length;
+      
+      document.getElementById("stat-total").innerText = total;
+      document.getElementById("stat-new").innerText = news;
+      document.getElementById("stat-confirmed").innerText = confirmed;
+      
+      // Update sub view summary counters
+      const pendingStats = document.getElementById("stats-enq-pending");
+      if(pendingStats) {
+        pendingStats.innerText = enquiries.filter(e => e.status === 'Pending').length;
+      }
+    }
+
+    function setupGlobalSearch() {
+      const globalInput = document.getElementById("global-search-input");
+      globalInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        currentPage = 1;
+        if (query === "") {
+          renderEnquiries(enquiries);
+          return;
+        }
+
+        const filtered = enquiries.filter(enq => 
+          enq.customer.toLowerCase().includes(query) ||
+          enq.id.toLowerCase().includes(query) ||
+          enq.destination.toLowerCase().includes(query) ||
+          enq.agent.toLowerCase().includes(query)
+        );
+        renderEnquiries(filtered);
+      });
+    }
+
+    function applyFilters() {
+      const customerVal = document.getElementById("filter-customer").value.toLowerCase().trim();
+      const destVal = document.getElementById("filter-destination").value;
+      const statusVal = document.getElementById("filter-status").value;
+      const agentVal = document.getElementById("filter-agent").value;
+
+      currentPage = 1;
+      const filtered = enquiries.filter(enq => {
+        const matchesCustomer = customerVal === "" || enq.customer.toLowerCase().includes(customerVal);
+        const matchesDest = destVal === "" || enq.destination === destVal;
+        const matchesStatus = statusVal === "" || enq.status === statusVal;
+        const matchesAgent = agentVal === "" || enq.agent === agentVal;
+        return matchesCustomer && matchesDest && matchesStatus && matchesAgent;
+      });
+
+      renderEnquiries(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("filter-customer").value = "";
+      document.getElementById("filter-destination").value = "";
+      document.getElementById("filter-status").value = "";
+      document.getElementById("filter-date").value = "";
+      document.getElementById("filter-agent").value = "";
+      currentPage = 1;
+      renderEnquiries(enquiries);
+    }
+
+    function deleteEnquiry(index) {
+      const enq = enquiries[index];
+      if (confirm(`[WIREFRAME CONFIRM]\nAre you sure you want to delete enquiry ${enq.id} for ${enq.customer}?`)) {
+        enquiries.splice(index, 1);
+        addActivity(`Enquiry ${enq.id} was deleted`);
+        applyFilters();
+        updateSummaryStats();
+        renderEnquiriesLogs();
+        populateSelectDropdowns();
+      }
+    }
+
+    function completeFollowUp(element, name) {
+      alert(`[WIREFRAME ACTION]\nFollow-up Call/Email confirmed for ${name}.`);
+      addActivity(`Follow-up completed for ${name}`);
+      
+      const listItem = element.closest('.follow-up-item');
+      listItem.style.textDecoration = "line-through";
+      listItem.style.opacity = "0.4";
+      element.disabled = true;
+      element.innerText = "[DONE]";
+    }
+
+    // ==========================================
+    // TAB VIEW 2: ENQUIRIES LOGS
+    // ==========================================
+    function renderEnquiriesLogs() {
+      const tbody = document.getElementById("enquiries-logs-tbody");
+      if(!tbody) return;
+      tbody.innerHTML = "";
+
+      enquiries.forEach((enq) => {
+        const tr = document.createElement("tr");
+        const mainIndex = enquiries.findIndex(e => e.id === enq.id);
+        
+        tr.innerHTML = `
+          <td>${enq.id}</td>
+          <td><strong>${enq.customer}</strong></td>
+          <td>${enq.source || 'Website Form'}</td>
+          <td>${enq.budget}</td>
+          <td><span class="status-badge ${enq.status.toLowerCase()}">${enq.status}</span></td>
+          <td>${enq.agent}</td>
+          <td>Tomorrow</td>
+          <td class="action-btn-group">
+            <button class="table-action-btn" onclick="viewEnquiry(${mainIndex})">[VIEW]</button>
+            <button class="table-action-btn delete-btn" onclick="deleteEnquiry(${mainIndex})">[DELETE]</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==========================================
+    // TAB VIEW 3: CUSTOMERS
+    // ==========================================
+    function renderCustomers() {
+      const tbody = document.getElementById("customers-table-body");
+      if(!tbody) return;
+      tbody.innerHTML = "";
+
+      customers.forEach((c, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${c.id}</td>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.email}</td>
+          <td>${c.phone}</td>
+          <td>${c.tours}</td>
+          <td>${c.active}</td>
+          <td><span class="status-badge confirmed">${c.status}</span></td>
+          <td><button class="table-action-btn" onclick="viewCustomerDetails(${idx})">[VIEW PROFILE]</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function viewCustomerDetails(idx) {
+      const c = customers[idx];
+      const title = document.getElementById("cust-profile-title");
+      const body = document.getElementById("cust-profile-body");
+      
+      title.innerText = `Profile: ${c.name}`;
+      
+      let historyHtml = "";
+      c.history.forEach(h => { historyHtml += `<div>[x] ${h}</div>`; });
+
+      body.innerHTML = `
+        <div><strong>Customer ID:</strong> ${c.id}</div>
+        <div><strong>Phone:</strong> ${c.phone}</div>
+        <div><strong>Email:</strong> ${c.email}</div>
+        <div><strong>Address:</strong> ${c.address}</div>
+        <hr style="border: 0; border-top: 1px dashed #000; margin: 4px 0;">
+        <div style="font-weight: bold; text-transform: uppercase;">Travel History:</div>
+        <div style="padding-left: var(--grid-1);">${historyHtml}</div>
+        <hr style="border: 0; border-top: 1px dashed #000; margin: 4px 0;">
+        <div class="form-group">
+          <label class="form-label">Internal Design Notes</label>
+          <textarea class="form-control" style="height: 60px;" placeholder="Add private notes..."></textarea>
+        </div>
+        <button class="filter-button" style="width: 100%; height: 26px; font-size: 10px;" onclick="alert('Profile notes logged successfully!')">Save notes</button>
+      `;
+    }
+
+    // ==========================================
+    // TAB VIEW 4: TOUR PACKAGES
+    // ==========================================
+    function renderPackages() {
+      const container = document.getElementById("packages-container-grid");
+      if(!container) return;
+      container.innerHTML = "";
+
+      packages.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "package-card";
+        
+        let incsHtml = "";
+        p.inclusions.forEach(inc => {
+          incsHtml += `<li>${inc}</li>`;
+        });
+
+        card.innerHTML = `
+          <div class="package-card-header">
+            <span>${p.code}</span>
+            <span class="status-badge confirmed">${p.status}</span>
+          </div>
+          <div style="font-weight: bold; font-size: 13px; margin-top: 4px;">${p.name}</div>
+          <div style="font-size: 10px; color: var(--color-text-muted);">${p.dest} — ${p.duration}</div>
+          <div class="package-price">${p.price}</div>
+          <div style="font-weight: bold; font-size: 9px; text-transform: uppercase; margin-bottom: 2px;">Inclusions:</div>
+          <ul class="package-details-list">
+            ${incsHtml}
+          </ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addNewPackageFromView() {
+      const code = document.getElementById("add-pkg-id").value.trim();
+      const name = document.getElementById("add-pkg-name").value.trim();
+      const dest = document.getElementById("add-pkg-dest").value.trim();
+      const duration = document.getElementById("add-pkg-duration").value.trim();
+      const price = document.getElementById("add-pkg-price").value.trim();
+      
+      const incHotel = document.getElementById("add-pkg-inc-hotel").checked;
+      const incTrans = document.getElementById("add-pkg-inc-transfers").checked;
+      const incSight = document.getElementById("add-pkg-inc-sightseeing").checked;
+
+      if(!code || !name || !dest || !price) {
+        alert("All fields are required placeholders to register package!");
+        return;
+      }
+
+      let inclusions = [];
+      if(incHotel) inclusions.push("Hotel Accommodation");
+      if(incTrans) inclusions.push("Airport Transfers");
+      if(incSight) inclusions.push("Guided Sightseeing");
+
+      packages.push({
+        code, name, dest, duration: duration || "5 Days / 4 Nights", price, status: 'Active', inclusions
+      });
+
+      addActivity(`New Tour Package code ${code} was created`);
+      
+      // Clear inputs
+      document.getElementById("add-pkg-id").value = "";
+      document.getElementById("add-pkg-name").value = "";
+      document.getElementById("add-pkg-dest").value = "";
+      document.getElementById("add-pkg-price").value = "";
+
+      renderPackages();
+      alert(`Tour package ${code} saved to active catalogue!`);
+    }
+
+    // ==========================================
+    // TAB VIEW 5: BOOKINGS
+    // ==========================================
+    function renderBookings() {
+      const tbody = document.getElementById("bookings-table-body");
+      if(!tbody) return;
+      tbody.innerHTML = "";
+
+      bookings.forEach((b, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${b.id}</td>
+          <td>${b.enqId}</td>
+          <td><strong>${b.customer}</strong></td>
+          <td>${b.package}</td>
+          <td>${b.size}</td>
+          <td>${b.cost}</td>
+          <td>${b.date}</td>
+          <td><span class="status-badge confirmed">${b.status}</span></td>
+          <td class="action-btn-group">
+            <button class="table-action-btn" onclick="alert('[BK TICKET VOUCHER]\\nReference: ${b.id}\\nCustomer: ${b.customer}\\nTrip: ${b.package}')">[VOUCHER]</button>
+            <button class="table-action-btn delete-btn" onclick="cancelBooking(${idx})">[CANCEL]</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("stats-bookings-active").innerText = bookings.filter(b=>b.status==='Confirmed').length;
+    }
+
+    function autoFillBookingPrice() {
+      const enqId = document.getElementById("book-enq-select").value;
+      const enq = enquiries.find(e => e.id === enqId);
+      if(enq) {
+        document.getElementById("book-price-input").value = enq.budget;
+      }
+    }
+
+    function addNewBookingFromView() {
+      const enqId = document.getElementById("book-enq-select").value;
+      const price = document.getElementById("book-price-input").value.trim();
+      const insChecked = document.getElementById("book-ins-chk").checked;
+
+      if(!enqId || !price) {
+        alert("Select an Enquiry and enter Agreed Price!");
+        return;
+      }
+
+      const enq = enquiries.find(e => e.id === enqId);
+      enq.status = 'Confirmed';
+      
+      const newBookId = "BK" + String(bookings.length + 1).padStart(3, '0');
+      
+      bookings.push({
+        id: newBookId,
+        enqId: enq.id,
+        customer: enq.customer,
+        package: enq.package === 'Premium' ? 'Premium Goa Getaway' : (enq.package === 'Family' ? 'Family Kashmir Valley' : 'Luxury Dubai Shopping'),
+        size: enq.travelers,
+        cost: price,
+        date: "Today",
+        status: "Confirmed"
+      });
+
+      addActivity(`Booking confirmation issued for ${enq.customer}`);
+      
+      // Sync payments pending
+      const cleanCostStr = price.replace(/[^0-9]/g, '');
+      const rawCostVal = parseInt(cleanCostStr) || 40000;
+      
+      // Auto register outstanding payment log
+      payments.push({
+        id: "TXN" + String(payments.length + 80291),
+        bookId: newBookId,
+        customer: enq.customer,
+        amount: price,
+        date: "Pending",
+        method: "—",
+        status: "Partial"
+      });
+
+      refreshAllViews();
+      alert(`Issued booking ledger ${newBookId} for ${enq.customer}!`);
+    }
+
+    function cancelBooking(idx) {
+      const b = bookings[idx];
+      if (confirm(`[BK TRANSACTION REVERSAL]\nCancel booking code ${b.id}?`)) {
+        b.status = "Cancelled";
+        
+        // Sync Enquiry back to Pending
+        const enq = enquiries.find(e => e.id === b.enqId);
+        if(enq) enq.status = "Pending";
+
+        addActivity(`Booking transaction ${b.id} was cancelled`);
+        refreshAllViews();
+      }
+    }
+
+    // ==========================================
+    // TAB VIEW 6: PAYMENTS
+    // ==========================================
+    function renderPayments() {
+      const tbody = document.getElementById("payments-table-body");
+      if(!tbody) return;
+      tbody.innerHTML = "";
+
+      let collectedSum = 0;
+      let outstandingSum = 0;
+
+      payments.forEach((p, idx) => {
+        const tr = document.createElement("tr");
+        const cleanAmount = parseInt(p.amount.replace(/[^0-9]/g, '')) || 0;
+        
+        if(p.status === 'Paid') {
+          collectedSum += cleanAmount;
+        } else if (p.status === 'Partial') {
+          collectedSum += Math.floor(cleanAmount * 0.4); // 40% paid mockup
+          outstandingSum += Math.ceil(cleanAmount * 0.6);
+        } else {
+          outstandingSum += cleanAmount;
+        }
+
+        tr.innerHTML = `
+          <td>${p.id}</td>
+          <td>${p.bookId}</td>
+          <td><strong>${p.customer}</strong></td>
+          <td>${p.amount}</td>
+          <td>${p.date}</td>
+          <td>${p.method}</td>
+          <td><span class="status-badge ${p.status.toLowerCase()}">${p.status}</span></td>
+          <td class="action-btn-group">
+            <button class="table-action-btn" onclick="alert('[RECEIPT MOCKUP]\\nTXN: ${p.id}\\nBooking: ${p.bookId}\\nPaid: ${p.amount}')">[RECEIPT]</button>
+            ${p.status !== 'Paid' ? `<button class="table-action-btn" onclick="confirmPaymentFully(${idx})">[MARK PAID]</button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Update payment metrics cards
+      document.getElementById("stats-pmt-collected").innerText = "₹" + collectedSum.toLocaleString();
+      document.getElementById("stats-pmt-due").innerText = "₹" + outstandingSum.toLocaleString();
+      document.getElementById("stats-pmt-failed").innerText = payments.filter(p=>p.status==='Failed').length;
+    }
+
+    function autoFillPaymentAmount() {
+      const bkId = document.getElementById("pmt-book-select").value;
+      const book = bookings.find(b => b.id === bkId);
+      if(book) {
+        const cleanCost = book.cost.replace(/[^0-9]/g, '');
+        document.getElementById("pmt-amount-input").value = cleanCost;
+      }
+    }
+
+    function recordPaymentFromView() {
+      const bookId = document.getElementById("pmt-book-select").value;
+      const amountStr = document.getElementById("pmt-amount-input").value.trim();
+      const method = document.getElementById("pmt-method-select").value;
+      const status = document.getElementById("pmt-status-select").value;
+
+      if(!bookId || !amountStr) {
+        alert("Booking reference ID and Amount are required!");
+        return;
+      }
+
+      const book = bookings.find(b => b.id === bookId);
+      const newTxnId = "TXN" + String(payments.length + 80291);
+      
+      const formattedAmount = "₹" + parseInt(amountStr).toLocaleString();
+
+      // Find if booking already has a payment log
+      const existingIdx = payments.findIndex(p => p.bookId === bookId);
+      if(existingIdx !== -1) {
+        payments[existingIdx].amount = formattedAmount;
+        payments[existingIdx].date = "Today";
+        payments[existingIdx].method = method;
+        payments[existingIdx].status = status;
+      } else {
+        payments.push({
+          id: newTxnId,
+          bookId,
+          customer: book.customer,
+          amount: formattedAmount,
+          date: "Today",
+          method,
+          status
+        });
+      }
+
+      addActivity(`Receipt ledger TXN transaction logged for ${book.customer}`);
+      refreshAllViews();
+      alert(`Ledger Transaction committed successfully!`);
+    }
+
+    function confirmPaymentFully(idx) {
+      const p = payments[idx];
+      p.status = 'Paid';
+      p.date = 'Today';
+      p.method = 'UPI Transfer';
+      
+      addActivity(`Invoice transaction ${p.id} fully cleared`);
+      refreshAllViews();
+    }
+
+    // ==========================================
+    // TAB VIEW 9: AGENTS
+    // ==========================================
+    function renderAgents() {
+      const tbody = document.getElementById("agents-table-body");
+      if(!tbody) return;
+      tbody.innerHTML = "";
+
+      agents.forEach((a, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.id}</td>
+          <td><strong>${a.name}</strong></td>
+          <td>${a.user}</td>
+          <td>${a.workload} Active</td>
+          <td>${a.conv}</td>
+          <td>${a.role}</td>
+          <td><span class="status-badge confirmed">${a.status}</span></td>
+          <td class="action-btn-group">
+            <button class="table-action-btn" onclick="alert('Agent routing allocation rule set for ${a.name}')">[ALLOCATE]</button>
+            <button class="table-action-btn delete-btn" onclick="deactivateAgent(${idx})">[DEACTIVATE]</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("stats-agents-total").innerText = agents.length;
+    }
+
+    function addNewAgentFromView() {
+      const name = document.getElementById("add-agent-name").value.trim();
+      const user = document.getElementById("add-agent-user").value.trim();
+      const role = document.getElementById("add-agent-role").value;
+
+      if(!name || !user) {
+        alert("Agent Name and Username inputs are required!");
+        return;
+      }
+
+      const nextId = "AGT" + String(agents.length + 1).padStart(3, '0');
+      agents.push({
+        id: nextId,
+        name,
+        user,
+        workload: 0,
+        conv: '0.0%',
+        role,
+        status: 'Active'
+      });
+
+      addActivity(`Agent profile was set for ${name}`);
+      
+      // Reset inputs
+      document.getElementById("add-agent-name").value = "";
+      document.getElementById("add-agent-user").value = "";
+
+      renderAgents();
+      alert(`Agent ${name} invited to system workspace!`);
+    }
+
+    function deactivateAgent(idx) {
+      const a = agents[idx];
+      if(confirm(`[AGENT DEACTIVATION]\nAre you sure you want to deactivate ${a.name}?`)) {
+        a.status = 'Inactive';
+        addActivity(`Agent profile ${a.id} was deactivated`);
+        renderAgents();
+      }
+    }
+
+    // ==========================================
+    // TAB VIEW 12: SYSTEM NOTIFICATIONS (HEADER ALERT)
+    // ==========================================
+    let activeNotifFilter = 'all';
+
+    function renderNotifications(categoryFilter) {
+      activeNotifFilter = categoryFilter;
+      const container = document.getElementById("notifications-list-container");
+      if(!container) return;
+      container.innerHTML = "";
+
+      const filtered = notifications.filter(n => {
+        if(categoryFilter === 'all') return true;
+        if(categoryFilter === 'unread') return n.status === 'unread';
+        return n.category === categoryFilter;
+      });
+
+      // Update header alert badge counter
+      const badge = document.getElementById("notif-badge");
+      const unreadCount = notifications.filter(n => n.status === 'unread').length;
+      if (badge) {
+        if (unreadCount > 0) {
+          badge.innerText = unreadCount;
+          badge.style.display = "flex";
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      if(filtered.length === 0) {
+        container.innerHTML = `<div style="text-align: center; border: 1px dashed #000; padding: 24px; font-style: italic; font-size: 11px;">No alerts in this category path.</div>`;
+        return;
+      }
+
+      filtered.forEach((n) => {
+        const div = document.createElement("div");
+        div.className = `notif-item ${n.status === 'unread' ? 'unread' : ''}`;
+        
+        div.innerHTML = `
+          <div class="notif-text">
+            <span>${n.text}</span>
+            <span class="notif-time">${n.time}</span>
+          </div>
+          <div class="action-btn-group">
+            ${n.status === 'unread' ? `<button class="table-action-btn" onclick="markNotificationRead(${n.id})">[MARK READ]</button>` : ''}
+            <button class="table-action-btn delete-btn" onclick="dismissNotification(${n.id})">[DISMISS]</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function filterNotifs(cat, element) {
+      // Toggle tabs
+      const tabs = document.querySelectorAll(".notif-tabs .notif-tab");
+      tabs.forEach(t => t.classList.remove("active"));
+      element.classList.add("active");
+
+      renderNotifications(cat);
+    }
+
+    function markNotificationRead(id) {
+      const n = notifications.find(notif => notif.id === id);
+      if(n) {
+        n.status = 'read';
+        renderNotifications(activeNotifFilter);
+      }
+    }
+
+    function dismissNotification(id) {
+      const idx = notifications.findIndex(notif => notif.id === id);
+      if(idx !== -1) {
+        notifications.splice(idx, 1);
+        renderNotifications(activeNotifFilter);
+      }
+    }
+
+    // ==========================================
+    // TAB VIEW 11: HELP SUPPORT SYSTEM
+    // ==========================================
+    function submitHelpTicket() {
+      const subject = document.getElementById("help-subject-input").value.trim();
+      const desc = document.getElementById("help-desc-input").value.trim();
+
+      if(!subject || !desc) {
+        alert("Please fill in Subject and Description variables to log support ticket.");
+        return;
+      }
+
+      addActivity(`Support Incident ticket logged: ${subject}`);
+      
+      // Auto insert a notification about the support ticket
+      notifications.unshift({
+        id: notifications.length + 1,
+        text: `Incident ticket registered: ${subject}`,
+        time: "Just now",
+        status: "unread",
+        category: "system"
+      });
+
+      document.getElementById("help-subject-input").value = "";
+      document.getElementById("help-desc-input").value = "";
+
+      renderNotifications(activeNotifFilter);
+      alert(`Technical Incident Logged!\nTicket Ref: INC-${Math.floor(Math.random()*90000 + 10000)}\nSupport will notify you shortly.`);
+    }
+
+    // ==========================================
+    // DYNAMIC DIALOG UTILITIES (NEW / EDIT ENQUIRY MODAL)
+    // ==========================================
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function openNewEnquiryModal() {
+      document.getElementById("enquiry-modal-title").innerText = "New Enquiry Form";
+      document.getElementById("form-enquiry-idx").value = "";
+      
+      const nextId = "EQ" + String(enquiries.length + 1).padStart(3, '0');
+      document.getElementById("form-enquiry-id").value = nextId;
+      document.getElementById("form-enquiry-id").disabled = false;
+      document.getElementById("form-customer-name").value = "";
+      document.getElementById("form-travel-date").value = "10 Aug";
+      document.getElementById("form-travelers").value = "2";
+      document.getElementById("form-budget").value = "₹60,000";
+      
+      openModal("enquiry-modal");
+    }
+
+    function editEnquiry(idx) {
+      const enq = enquiries[idx];
+      document.getElementById("enquiry-modal-title").innerText = `Edit Enquiry: ${enq.id}`;
+      document.getElementById("form-enquiry-idx").value = idx;
+      
+      document.getElementById("form-enquiry-id").value = enq.id;
+      document.getElementById("form-enquiry-id").disabled = true;
+      document.getElementById("form-customer-name").value = enq.customer;
+      document.getElementById("form-destination").value = enq.destination;
+      document.getElementById("form-travel-date").value = enq.date;
+      document.getElementById("form-travelers").value = enq.travelers;
+      document.getElementById("form-package").value = enq.package;
+      document.getElementById("form-budget").value = enq.budget;
+      document.getElementById("form-agent").value = enq.agent;
+      document.getElementById("form-status").value = enq.status;
+
+      openModal("enquiry-modal");
+    }
+
+    function saveEnquiry() {
+      const idx = document.getElementById("form-enquiry-idx").value;
+      const id = document.getElementById("form-enquiry-id").value.trim();
+      const customer = document.getElementById("form-customer-name").value.trim();
+      const destination = document.getElementById("form-destination").value;
+      const date = document.getElementById("form-travel-date").value.trim();
+      const travelers = parseInt(document.getElementById("form-travelers").value) || 1;
+      const packageType = document.getElementById("form-package").value;
+      const budget = document.getElementById("form-budget").value.trim();
+      const agent = document.getElementById("form-agent").value;
+      const status = document.getElementById("form-status").value;
+
+      if(!id || !customer) {
+        alert("Enquiry ID and Customer Name are required to save.");
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = `${now.getDate()} ${now.toLocaleString('default', { month: 'short' })} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      if(idx !== "") {
+        const i = parseInt(idx);
+        enquiries[i] = {
+          id, customer, destination, date, travelers, package: packageType, budget, agent, status, updated: timeStr, source: enquiries[i].source
+        };
+        addActivity(`Enquiry ${id} was updated`);
+      } else {
+        enquiries.unshift({
+          id, customer, destination, date, travelers, package: packageType, budget, agent, status, updated: timeStr, source: 'Website Form'
+        });
+        addActivity(`New enquiry ${id} created for ${customer}`);
+      }
+
+      closeModal("enquiry-modal");
+      refreshAllViews();
+    }
+
+    function viewEnquiry(idx) {
+      const enq = enquiries[idx];
+      alert(`[WIREFRAME DETAIL VIEW]\n----------------------\nEnquiry ID: ${enq.id}\nCustomer Name: ${enq.customer}\nDestination: ${enq.destination}\nTravel Date: ${enq.date}\nTravelers: ${enq.travelers}\nPackage: ${enq.package}\nBudget: ${enq.budget}\nAgent Assigned: ${enq.agent}\nStatus: ${enq.status}\nLast Updated: ${enq.updated}\n----------------------`);
+    }
+
+    function openAddCustomerModal() {
+      document.getElementById("cust-name-input").value = "";
+      document.getElementById("cust-email-input").value = "";
+      document.getElementById("cust-phone-input").value = "";
+      openModal("customer-modal");
+    }
+
+    function saveCustomer() {
+      const name = document.getElementById("cust-name-input").value.trim();
+      const email = document.getElementById("cust-email-input").value.trim();
+      const phone = document.getElementById("cust-phone-input").value.trim();
+
+      if(!name) {
+        alert("Please enter customer name.");
+        return;
+      }
+
+      const nextId = "CUST" + String(customers.length + 1).padStart(3, '0');
+      customers.push({
+        id: nextId,
+        name,
+        email: email || 'no-email@placeholder',
+        phone: phone || 'no-phone',
+        tours: 0,
+        active: 1,
+        status: 'New',
+        address: 'Customer Address Placeholder',
+        history: ['No past bookings recorded']
+      });
+
+      addActivity(`Customer profile created for ${name}`);
+      closeModal("customer-modal");
+      refreshAllViews();
+      alert(`Created customer profile for ${name}!`);
+    }
+
+    function openCreatePackageModal() {
+      document.getElementById("pkg-name-input").value = "";
+      document.getElementById("pkg-dest-input").value = "";
+      document.getElementById("pkg-price-input").value = "";
+      openModal("package-modal");
+    }
+
+    function savePackage() {
+      const name = document.getElementById("pkg-name-input").value.trim();
+      const dest = document.getElementById("pkg-dest-input").value.trim();
+      const price = document.getElementById("pkg-price-input").value.trim();
+
+      if(!name || !dest) {
+        alert("Please fill in package title and destination!");
+        return;
+      }
+
+      const code = "PKG-" + dest.substring(0, 3).toUpperCase() + String(packages.length + 1);
+      packages.push({
+        code, name, dest, duration: '5 Days / 4 Nights', price, status: 'Active', inclusions: ['Accommodation Included', 'Transfers Included']
+      });
+
+      addActivity(`New Tour Package '${name}' added`);
+      closeModal("package-modal");
+      refreshAllViews();
+      alert(`Tour package created successfully!`);
+    }
+
+    function openAssignAgentModal() {
+      const select = document.getElementById("assign-enquiry-select");
+      select.innerHTML = "";
+      enquiries.forEach(e => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.innerText = `${e.id} - ${e.customer} (${e.destination})`;
+        select.appendChild(opt);
+      });
+      openModal("assign-modal");
+    }
+
+    function saveAssignment() {
+      const eqId = document.getElementById("assign-enquiry-select").value;
+      const agent = document.getElementById("assign-agent-select").value;
+
+      const idx = enquiries.findIndex(e => e.id === eqId);
+      if(idx !== -1) {
+        enquiries[idx].agent = agent;
+        enquiries[idx].updated = "Just Now";
+        addActivity(`Enquiry ${eqId} assigned to agent ${agent}`);
+        refreshAllViews();
+      }
+
+      closeModal("assign-modal");
+    }
+
+    function openGenerateReportModal() {
+      document.getElementById("report-active-cnt").innerText = enquiries.length;
+      openModal("report-modal");
+    }
+  </script>
+
+</body>
+</html>
